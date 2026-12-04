@@ -13,7 +13,7 @@ OUR DECEMBER NIGHT — ANNIVERSARY WEBSITE
 The local MP3 is not included in the repository or published site. Only publish
 audio files that you have permission to distribute.
 
-The GitHub Pages website and its photos are public even though this repository
-is private. Publishing from a private repository may depend on your GitHub plan.
+This repository and its GitHub Pages website are public. The code, assets,
+photos, and Actions history are visible to anyone.
 
 Keep index.html, styles.css, script.js, server.js, and the assets folder together.
