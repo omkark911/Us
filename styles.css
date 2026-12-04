@@ -442,6 +442,31 @@ p {
   font: 500 clamp(72px, 9vw, 126px)/0.93 var(--serif);
   letter-spacing: -0.055em;
 }
+.hero-counter {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+  max-width: 650px;
+  margin: -5px 0 18px;
+  padding: 13px 0;
+  border-top: 1px solid rgba(232, 185, 123, 0.24);
+  border-bottom: 1px solid rgba(232, 185, 123, 0.24);
+}
+.counter-unit {
+  display: grid;
+  gap: 5px;
+}
+.counter-value {
+  color: var(--gold-bright);
+  font: 500 clamp(21px, 2.8vw, 31px)/1 var(--serif);
+  font-variant-numeric: tabular-nums;
+}
+.counter-label {
+  color: rgba(245, 235, 220, 0.58);
+  font-size: 8px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
 .hero h1 em,
 h2 em {
   color: var(--gold-bright);
@@ -1143,6 +1168,19 @@ h2 {
   }
   .hero h1 {
     font-size: clamp(70px, 17vw, 105px);
+  }
+  .hero-counter {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 13px 9px;
+    margin-bottom: 15px;
+    padding: 12px 0;
+  }
+  .counter-value {
+    font-size: 25px;
+  }
+  .counter-label {
+    font-size: 7px;
+    letter-spacing: 0.12em;
   }
   .hero-copy {
     font-size: 13px;

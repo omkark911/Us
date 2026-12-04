@@ -1,4 +1,77 @@
 (() => {
+  const counterValues = {
+    years: document.getElementById('counterYears'),
+    months: document.getElementById('counterMonths'),
+    days: document.getElementById('counterDays'),
+    hours: document.getElementById('counterHours'),
+    minutes: document.getElementById('counterMinutes'),
+    seconds: document.getElementById('counterSeconds')
+  };
+  const relationshipStart = new Date(2022, 11, 24, 5);
+
+  function getElapsedTime(now) {
+    if (now < relationshipStart) {
+      return { years: 0, months: 0, days: 0, hours: 0, minutes: 0, seconds: 0 };
+    }
+
+    let years = now.getFullYear() - relationshipStart.getFullYear();
+    let yearCursor = new Date(relationshipStart);
+    yearCursor.setFullYear(relationshipStart.getFullYear() + years);
+    if (yearCursor > now) {
+      years -= 1;
+      yearCursor.setFullYear(relationshipStart.getFullYear() + years);
+    }
+
+    let months =
+      (now.getFullYear() - yearCursor.getFullYear()) * 12 +
+      now.getMonth() -
+      yearCursor.getMonth();
+    let monthCursor = new Date(yearCursor);
+    monthCursor.setMonth(yearCursor.getMonth() + months);
+    if (monthCursor > now) {
+      months -= 1;
+      monthCursor = new Date(yearCursor);
+      monthCursor.setMonth(yearCursor.getMonth() + months);
+    }
+
+    let days = Math.floor(
+      (Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) -
+        Date.UTC(
+          monthCursor.getFullYear(),
+          monthCursor.getMonth(),
+          monthCursor.getDate()
+        )) /
+        86400000
+    );
+    let dayCursor = new Date(monthCursor);
+    dayCursor.setDate(dayCursor.getDate() + days);
+    if (dayCursor > now) {
+      days -= 1;
+      dayCursor = new Date(monthCursor);
+      dayCursor.setDate(dayCursor.getDate() + days);
+    }
+
+    let remainingMilliseconds = now.getTime() - dayCursor.getTime();
+    const hours = Math.floor(remainingMilliseconds / 3600000);
+    remainingMilliseconds -= hours * 3600000;
+    const minutes = Math.floor(remainingMilliseconds / 60000);
+    remainingMilliseconds -= minutes * 60000;
+    const seconds = Math.floor(remainingMilliseconds / 1000);
+
+    return { years, months, days, hours, minutes, seconds };
+  }
+
+  function updateRelationshipCounter() {
+    const elapsedTime = getElapsedTime(new Date());
+    Object.entries(counterValues).forEach(([unit, element]) => {
+      const minimumDigits = unit === 'years' ? 1 : 2;
+      element.textContent = String(elapsedTime[unit]).padStart(minimumDigits, '0');
+    });
+  }
+
+  updateRelationshipCounter();
+  setInterval(updateRelationshipCounter, 1000);
+
   const audio = document.getElementById('ourSong');
   const musicToggle = document.getElementById('musicToggle');
   const musicStatus = document.getElementById('musicStatus');
