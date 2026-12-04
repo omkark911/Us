@@ -10,8 +10,9 @@ OUR DECEMBER NIGHT — ANNIVERSARY WEBSITE
    rebuilds the slideshow list and deploys the site. New or removed photos must
    be committed and pushed before the published site changes.
 
-The local MP3 is not included in the repository or published site. Only publish
-audio files that you have permission to distribute.
+The song card uses YouTube's embedded player; the site does not host the audio.
+Playback depends on YouTube's availability, region, account, and embedding
+settings. Only embed content you have permission to share.
 
 This repository and its GitHub Pages website are public. The code, assets,
 photos, and Actions history are visible to anyone.

@@ -70,7 +70,6 @@
     }
 
     unlockPage(expiresAt);
-    if (audioReady) tryPlay();
   });
 
   accessCode.addEventListener('input', () => {
@@ -150,63 +149,6 @@
 
   updateRelationshipCounter();
   setInterval(updateRelationshipCounter, 1000);
-
-  const audio = document.getElementById('ourSong');
-  const musicToggle = document.getElementById('musicToggle');
-  const musicStatus = document.getElementById('musicStatus');
-  const soundWave = document.getElementById('soundWave');
-  const playIcon = musicToggle.querySelector('.play-icon');
-  let audioReady = false;
-
-  function setPlaying(isPlaying) {
-    playIcon.textContent = isPlaying ? 'Ⅱ' : '▶';
-    musicToggle.setAttribute('aria-label', isPlaying ? 'Pause our song' : 'Play our song');
-    soundWave.classList.toggle('playing', isPlaying);
-    musicStatus.textContent = isPlaying ? 'A little piece of that night…' : 'Paused — press play when you like';
-  }
-
-  async function tryPlay() {
-    if (!audioReady || !accessGate.hidden) return;
-    try {
-      await audio.play();
-      setPlaying(true);
-    } catch (error) {
-      // Browsers commonly require a user gesture before playing sound.
-      musicStatus.textContent = 'Tap play to hear our song';
-      setPlaying(false);
-    }
-  }
-
-  audio.addEventListener('canplay', () => {
-    audioReady = true;
-    musicToggle.disabled = false;
-    musicStatus.textContent = 'Tap play to revisit that moment';
-    // This attempts autoplay on page open. If the browser blocks it, the player remains ready.
-    tryPlay();
-  }, { once: true });
-
-  audio.addEventListener('error', () => {
-    audioReady = false;
-    musicToggle.disabled = true;
-    musicStatus.textContent = 'Our song is waiting to be added';
-  });
-
-  audio.addEventListener('play', () => setPlaying(true));
-  audio.addEventListener('pause', () => setPlaying(false));
-  audio.addEventListener('ended', () => { setPlaying(false); audio.currentTime = 0; });
-
-  musicToggle.addEventListener('click', async () => {
-    if (!audioReady) return;
-    if (audio.paused) await tryPlay();
-    else audio.pause();
-  });
-
-  // Clicking any story link is a user gesture; use it as another chance to start the song.
-  document.querySelectorAll('a[href^="#"]').forEach(link => {
-    link.addEventListener('click', () => {
-      if (audioReady && audio.paused) tryPlay();
-    }, { passive: true });
-  });
 
   const letterToggle = document.getElementById('letterToggle');
   const letterMessage = document.getElementById('letterMessage');
