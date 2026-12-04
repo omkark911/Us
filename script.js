@@ -1,4 +1,83 @@
 (() => {
+  const accessGate = document.getElementById('accessGate');
+  const accessForm = document.getElementById('accessForm');
+  const accessCode = document.getElementById('accessCode');
+  const accessError = document.getElementById('accessError');
+  const accessCookieName = 'anniversary_access';
+  const accessCookiePath = new URL('.', document.currentScript.src).pathname;
+  const secureCookie = location.protocol === 'https:' ? '; Secure' : '';
+  let accessTimeout;
+
+  function getAccessExpiry() {
+    const cookiePrefix = `${accessCookieName}=`;
+    const cookie = document.cookie
+      .split(';')
+      .map(value => value.trim())
+      .find(value => value.startsWith(cookiePrefix));
+    if (!cookie) return 0;
+
+    const expiry = Number(cookie.slice(cookiePrefix.length));
+    return Number.isSafeInteger(expiry) && expiry > Date.now() ? expiry : 0;
+  }
+
+  function clearAccessCookie() {
+    document.cookie = `${accessCookieName}=; Max-Age=0; Path=${accessCookiePath}; SameSite=Lax${secureCookie}`;
+  }
+
+  function lockPage() {
+    clearTimeout(accessTimeout);
+    clearAccessCookie();
+    document.documentElement.classList.add('access-locked');
+    accessGate.hidden = false;
+    accessCode.value = '';
+    accessError.textContent = '';
+    accessError.hidden = true;
+    accessCode.focus();
+  }
+
+  function unlockPage(expiresAt) {
+    clearTimeout(accessTimeout);
+    document.documentElement.classList.remove('access-locked');
+    accessGate.hidden = true;
+    accessError.textContent = '';
+    accessError.hidden = true;
+    accessTimeout = setTimeout(lockPage, Math.max(0, expiresAt - Date.now()));
+  }
+
+  const savedExpiry = getAccessExpiry();
+  if (savedExpiry) {
+    unlockPage(savedExpiry);
+  } else {
+    clearAccessCookie();
+    accessCode.focus();
+  }
+
+  accessForm.addEventListener('submit', event => {
+    event.preventDefault();
+    if (accessCode.value !== '241222') {
+      accessError.textContent = 'That code did not open the page. Try again.';
+      accessError.hidden = false;
+      accessCode.select();
+      return;
+    }
+
+    const expiresAt = Date.now() + 86400000;
+    document.cookie = `${accessCookieName}=${expiresAt}; Max-Age=86400; Path=${accessCookiePath}; SameSite=Lax${secureCookie}`;
+    if (getAccessExpiry() !== expiresAt) {
+      accessError.textContent = 'Could not save access. Please enable cookies and try again.';
+      accessError.hidden = false;
+      return;
+    }
+
+    unlockPage(expiresAt);
+    if (audioReady) tryPlay();
+  });
+
+  accessCode.addEventListener('input', () => {
+    accessError.textContent = '';
+    accessError.hidden = true;
+  });
+
   const counterValues = {
     years: document.getElementById('counterYears'),
     months: document.getElementById('counterMonths'),
@@ -87,7 +166,7 @@
   }
 
   async function tryPlay() {
-    if (!audioReady) return;
+    if (!audioReady || !accessGate.hidden) return;
     try {
       await audio.play();
       setPlaying(true);
