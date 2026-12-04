@@ -26,9 +26,10 @@ for (const fileName of assetImages) {
   fs.copyFileSync(path.join(assetsDirectory, fileName), path.join(output, 'assets', fileName));
 }
 
+fs.copyFileSync(path.join(assetsDirectory, 'song.mp3'), path.join(output, 'assets', 'song.mp3'));
+
 const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
-const staticHtml = html.replace(/(<audio\b[^>]*?)\s+src="[^"]*"/, '$1');
-fs.writeFileSync(path.join(output, 'index.html'), staticHtml);
+fs.writeFileSync(path.join(output, 'index.html'), html);
 
 for (const fileName of photos) {
   fs.copyFileSync(

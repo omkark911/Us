@@ -288,16 +288,27 @@
             <p class="song-overline">THE SONG I PLAYED AFTER THAT KISS</p>
             <h2>Until I<br /><em>Found You.</em></h2>
             <p class="song-artist">Stephen Sanchez</p>
-            <div class="youtube-player">
-              <iframe
-                src="https://www.youtube-nocookie.com/embed/kPlSyYtE63M?rel=0"
-                title="Until I Found You by Stephen Sanchez on YouTube"
-                loading="lazy"
-                referrerpolicy="strict-origin-when-cross-origin"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                allowfullscreen
-              ></iframe>
+            <div class="player-row">
+              <button
+                class="play-button"
+                id="musicToggle"
+                type="button"
+                disabled
+                aria-label="Play our song"
+              >
+                <span class="play-icon">▶</span>
+              </button>
+              <div class="player-meta">
+                <span class="player-title">Our December song</span
+                ><span class="player-status" id="musicStatus"
+                  >Waiting for the MP3 you’ll add</span
+                >
+              </div>
+              <span class="sound-wave" id="soundWave" aria-hidden="true"
+                ><i></i><i></i><i></i><i></i><i></i
+              ></span>
             </div>
+            <audio id="ourSong" preload="auto" src="assets/song.mp3"></audio>
             <p class="song-footnote">
               A little sound can bring back a whole night.
             </p>
