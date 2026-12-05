@@ -105,39 +105,43 @@
             <span class="eyebrow-line"></span>
           </p>
           <p class="hero-date">Since 24 DECEMBER 2022</p>
-          <h1><span id="counterYears">0</span> years<br /><em>of us.</em></h1>
-          <div
-            class="hero-counter"
-            id="relationshipCounter"
-            role="timer"
-            aria-live="off"
-            aria-label="Time since December 24, 2022 at 5:00 AM"
-          >
-            <!-- <div class="counter-unit">
-              <span class="counter-value" id="counterYears">0</span>
-              <span class="counter-label">Years</span>
-            </div> -->
-            <div class="counter-unit">
-              <span class="counter-value" id="counterMonths">00</span>
-              <span class="counter-label">Months</span>
+          <h1>
+            <span id="counterYears">0</span> years<br />
+
+            <div
+              class="hero-counter"
+              id="relationshipCounter"
+              role="timer"
+              aria-live="off"
+              aria-label="Time since December 24, 2022 at 5:00 AM"
+            >
+              <!-- <div class="counter-unit">
+                <span class="counter-value" id="counterYears">0</span>
+                <span class="counter-label">Years</span>
+              </div> -->
+              <div class="counter-unit">
+                <span class="counter-value" id="counterMonths">00</span>
+                <span class="counter-label">Months</span>
+              </div>
+              <div class="counter-unit">
+                <span class="counter-value" id="counterDays">00</span>
+                <span class="counter-label">Days</span>
+              </div>
+              <div class="counter-unit">
+                <span class="counter-value" id="counterHours">00</span>
+                <span class="counter-label">Hours</span>
+              </div>
+              <div class="counter-unit">
+                <span class="counter-value" id="counterMinutes">00</span>
+                <span class="counter-label">Minutes</span>
+              </div>
+              <div class="counter-unit">
+                <span class="counter-value" id="counterSeconds">00</span>
+                <span class="counter-label">Seconds</span>
+              </div>
             </div>
-            <div class="counter-unit">
-              <span class="counter-value" id="counterDays">00</span>
-              <span class="counter-label">Days</span>
-            </div>
-            <div class="counter-unit">
-              <span class="counter-value" id="counterHours">00</span>
-              <span class="counter-label">Hours</span>
-            </div>
-            <div class="counter-unit">
-              <span class="counter-value" id="counterMinutes">00</span>
-              <span class="counter-label">Minutes</span>
-            </div>
-            <div class="counter-unit">
-              <span class="counter-value" id="counterSeconds">00</span>
-              <span class="counter-label">Seconds</span>
-            </div>
-          </div>
+            <em>of us.</em>
+          </h1>
           <p class="hero-copy">
             One movie. One room. One first kiss.<br />And a song that still
             takes me back.
@@ -146,10 +150,10 @@
             >Revisit that night <span>↓</span></a
           >
         </div>
-        <div class="hero-caption">
+        <!-- <div class="hero-caption">
           <span class="caption-dot"></span> SOMEWHERE BETWEEN A MOVIE AND
           FOREVER
-        </div>
+        </div> -->
         <div class="scroll-note">SCROLL A LITTLE <span>↓</span></div>
       </section>
 
@@ -181,9 +185,7 @@
 
       <section class="memory-scene section-pad">
         <div class="memory-heading">
-          <div class="section-kicker">LITTLE MOMENTS · 02</div>
           <h2>Our own little<br /><em>universe.</em></h2>
-          <p>Different moments, same favourite people.</p>
         </div>
         <p class="gallery-status" id="galleryStatus" role="status">
           Loading photos…
@@ -197,29 +199,9 @@
         ></div>
         <div class="gallery-controls" id="galleryControls" hidden>
           <p class="gallery-hint">
-            Swipe or use the arrows to explore. Tap a photo to see it closer.
+            Photos are shuffled each time you visit. Tap a photo to see it
+            closer.
           </p>
-          <div class="gallery-navigation" aria-label="Photo slideshow controls">
-            <span class="gallery-count" id="galleryCount" aria-live="polite"
-              >00 / 00</span
-            >
-            <button
-              class="gallery-arrow"
-              id="galleryPrevious"
-              type="button"
-              aria-label="Previous photo"
-            >
-              ←
-            </button>
-            <button
-              class="gallery-arrow"
-              id="galleryNext"
-              type="button"
-              aria-label="Next photo"
-            >
-              →
-            </button>
-          </div>
         </div>
       </section>
 
@@ -269,7 +251,7 @@
             <div class="record">
               <div class="record-label">
                 <img
-                  src="assets/memory-01.webp"
+                  src="assets/player.jpeg"
                   alt="Illustrated portrait of us smiling together"
                   loading="lazy"
                   style="
