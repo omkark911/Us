@@ -193,7 +193,8 @@ button {
   margin-left: 9px;
 }
 .hero {
-  min-height: 790px;
+  min-height: fit-content;
+  padding: 20px 0;
   height: 100svh;
   max-height: 1100px;
   position: relative;
