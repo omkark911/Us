@@ -143,11 +143,12 @@
             <em>of us.</em>
           </h1>
           <p class="hero-copy">
-            One movie. One room. One first kiss.<br />And a song that still
-            takes me back.
+            Enola made my home. ♥<br />
+            That night we didn't just start the movie, it was our new life<br />And
+            a song that still takes me back.
           </p>
           <a class="primary-link" href="#story"
-            >Revisit that night <span>↓</span></a
+            >Relive that night <span>↓</span></a
           >
         </div>
         <!-- <div class="hero-caption">
@@ -167,22 +168,73 @@
           <div class="intro-copy">
             <p class="lead">24 December 2022.</p>
             <p>
-              We were in your room, watching <em>Enola Holmes 2</em>. Nothing
-              elaborate. No big plan. Just a movie, a quiet night, and the two
-              of us.
+              We were in your room, watching <em>Enola Holmes 2</em>. No big
+              plan. <br />
+              Just a movie, a quiet night, and the two of us.
             </p>
-            <p>
+            <!-- <p>
               Then came our first kiss. And right after, I played
               <em>Until I Found You</em>.
-            </p>
+            </p> -->
             <p class="soft-note">
-              Funny how one ordinary night can become a place you want to return
-              to.
+              How one ordinary night can become a place we want to return to.
             </p>
           </div>
         </div>
       </section>
 
+      <section class="song-section section-pad" id="our-song">
+        <div class="song-card">
+          <div class="record-wrap" aria-hidden="true">
+            <div class="record">
+              <div class="record-label">
+                <img
+                  src="assets/player.jpeg"
+                  alt="Illustrated portrait of us smiling together"
+                  loading="lazy"
+                  style="
+                    border-radius: 100%;
+                    width: 100%;
+                    height: 50%;
+                    object-fit: cover;
+                  "
+                />
+              </div>
+            </div>
+            <div class="record-shadow"></div>
+          </div>
+          <div class="song-info">
+            <!-- <div class="section-kicker">THE SOUNDTRACK · 04</div> -->
+            <p class="song-overline">THE SONG I PLAYED AFTER THAT KISS</p>
+            <h2>Until I<br /><em>Found You.</em></h2>
+            <p class="song-artist">Salu - Tanu</p>
+            <div class="player-row">
+              <button
+                class="play-button"
+                id="musicToggle"
+                type="button"
+                disabled
+                aria-label="Play our song"
+              >
+                <span class="play-icon">▶</span>
+              </button>
+              <div class="player-meta">
+                <span class="player-title">Our Christmas song</span
+                ><span class="player-status" id="musicStatus"
+                  >Waiting for the MP3 you’ll add</span
+                >
+              </div>
+              <span class="sound-wave" id="soundWave" aria-hidden="true"
+                ><i></i><i></i><i></i><i></i><i></i
+              ></span>
+            </div>
+            <audio id="ourSong" preload="auto" src="assets/song.mp3"></audio>
+            <!-- <p class="song-footnote">
+              A little sound can bring back a whole night.
+            </p> -->
+          </div>
+        </div>
+      </section>
       <section class="memory-scene section-pad">
         <div class="memory-heading">
           <h2>Our own little<br /><em>universe.</em></h2>
@@ -198,14 +250,14 @@
           hidden
         ></div>
         <div class="gallery-controls" id="galleryControls" hidden>
-          <p class="gallery-hint">
+          <!-- <p class="gallery-hint">
             Photos are shuffled each time you visit. Tap a photo to see it
             closer.
-          </p>
+          </p> -->
         </div>
       </section>
 
-      <section class="timeline-section section-pad">
+      <!-- <section class="timeline-section section-pad">
         <div class="section-kicker">THE NIGHT, IN LITTLE DETAILS · 03</div>
         <h2>Three things I'll<br /><em>never forget.</em></h2>
         <div class="timeline">
@@ -243,104 +295,25 @@
             </div>
           </article>
         </div>
-      </section>
-
-      <section class="song-section section-pad" id="our-song">
-        <div class="song-card">
-          <div class="record-wrap" aria-hidden="true">
-            <div class="record">
-              <div class="record-label">
-                <img
-                  src="assets/player.jpeg"
-                  alt="Illustrated portrait of us smiling together"
-                  loading="lazy"
-                  style="
-                    border-radius: 100%;
-                    width: 100%;
-                    height: 50%;
-                    object-fit: cover;
-                  "
-                />
-              </div>
-            </div>
-            <div class="record-shadow"></div>
-          </div>
-          <div class="song-info">
-            <!-- <div class="section-kicker">THE SOUNDTRACK · 04</div> -->
-            <p class="song-overline">THE SONG I PLAYED AFTER THAT KISS</p>
-            <h2>Until I<br /><em>Found You.</em></h2>
-            <p class="song-artist">Stephen Sanchez</p>
-            <div class="player-row">
-              <button
-                class="play-button"
-                id="musicToggle"
-                type="button"
-                disabled
-                aria-label="Play our song"
-              >
-                <span class="play-icon">▶</span>
-              </button>
-              <div class="player-meta">
-                <span class="player-title">Our December song</span
-                ><span class="player-status" id="musicStatus"
-                  >Waiting for the MP3 you’ll add</span
-                >
-              </div>
-              <span class="sound-wave" id="soundWave" aria-hidden="true"
-                ><i></i><i></i><i></i><i></i><i></i
-              ></span>
-            </div>
-            <audio id="ourSong" preload="auto" src="assets/song.mp3"></audio>
-            <p class="song-footnote">
-              A little sound can bring back a whole night.
-            </p>
-          </div>
-        </div>
-      </section>
+      </section> -->
 
       <section class="letter-section section-pad">
         <div class="letter-card">
-          <div class="letter-flourish">✦</div>
           <div class="section-kicker">A LITTLE NOTE FOR YOU · 05</div>
           <h2>To my favourite<br /><em>person.</em></h2>
           <p class="letter-teaser">
             Some memories deserve their own little page.
           </p>
-          <button
-            class="letter-button"
-            id="letterToggle"
-            type="button"
-            aria-expanded="false"
-            aria-controls="letterMessage"
-          >
+          <button class="letter-button" id="letterToggle" type="button">
             Open your note <span>＋</span>
           </button>
-          <div class="letter-message" id="letterMessage" hidden>
-            <p>
-              Four years ago, we were in your room, watching
-              <em>Enola Holmes 2</em>. Then came our first kiss, and I played
-              <em>Until I Found You</em>.
-            </p>
-            <p>
-              I wanted to keep that night somewhere we could come back to — so
-              here it is: the movie, the moment, the music, and a few snapshots
-              of us.
-            </p>
-            <p>
-              Happy four years, my love. Here's to all the little moments that
-              brought us here, and all the ones still waiting for us.
-            </p>
-            <p class="letter-signoff">Always, yours <span>♥</span></p>
-          </div>
         </div>
       </section>
 
       <footer class="footer">
-        <div class="footer-star">✦</div>
         <p>24 · 12 · 2022</p>
-        <h2>Still choosing <em>you.</em></h2>
-        <span class="footer-sub">HAPPY FOURTH ANNIVERSARY</span>
-        <div class="footer-heart">♥</div>
+        <h2>✦ Forever choosing <em>you.</em></h2>
+        <span class="footer-sub">HAPPY 4th ANNIVERSARY Salu ♥</span>
       </footer>
     </main>
 
@@ -360,6 +333,30 @@
         ×
       </button>
       <img id="lightboxImage" src="" alt="Expanded memory" />
+    </div>
+
+    <div
+      class="letter-popup"
+      id="letterPopup"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Your letter"
+      hidden
+    >
+      <button
+        class="letter-popup-close"
+        id="letterPopupClose"
+        aria-label="Close letter"
+      >
+        ×
+      </button>
+      <div class="letter-envelope" id="letterEnvelope" aria-hidden="true"></div>
+      <img
+        class="letter-popup-image"
+        id="letterPopupImage"
+        src="assets/letter background.jpg"
+        alt="A handwritten letter"
+      />
     </div>
 
     <script src="script.js"></script>

@@ -228,21 +228,45 @@
     );
   });
 
-  const letterToggle = document.getElementById("letterToggle");
-  const letterMessage = document.getElementById("letterMessage");
-  letterToggle.addEventListener("click", () => {
-    const isOpen = letterToggle.getAttribute("aria-expanded") === "true";
-    letterToggle.setAttribute("aria-expanded", String(!isOpen));
-    letterMessage.hidden = isOpen;
-    letterToggle.innerHTML = isOpen
-      ? "Open your note <span>＋</span>"
-      : "Close your note <span>−</span>";
-  });
-
   const lightbox = document.getElementById("lightbox");
   const lightboxImage = document.getElementById("lightboxImage");
   const lightboxClose = document.getElementById("lightboxClose");
   let lastFocused = null;
+
+  const letterToggle = document.getElementById("letterToggle");
+  const letterPopup = document.getElementById("letterPopup");
+  const letterPopupClose = document.getElementById("letterPopupClose");
+  const letterEnvelope = document.getElementById("letterEnvelope");
+  let letterRevealTimer;
+
+  function closeLetter() {
+    window.clearTimeout(letterRevealTimer);
+    letterPopup.hidden = true;
+    letterPopup.classList.remove("is-opening", "is-revealed");
+    letterEnvelope.classList.remove("is-opening");
+    letterToggle.focus();
+  }
+
+  letterToggle.addEventListener("click", () => {
+    letterPopup.hidden = false;
+    letterPopup.classList.add("is-opening");
+    letterEnvelope.classList.add("is-opening");
+    const revealDelay = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches
+      ? 0
+      : 750;
+    letterRevealTimer = window.setTimeout(() => {
+      letterPopup.classList.remove("is-opening");
+      letterPopup.classList.add("is-revealed");
+      letterPopupClose.focus();
+    }, revealDelay);
+  });
+
+  letterPopupClose.addEventListener("click", closeLetter);
+  letterPopup.addEventListener("click", (event) => {
+    if (event.target === letterPopup) closeLetter();
+  });
 
   function openPhoto(card) {
     lastFocused = card;
@@ -317,10 +341,14 @@
     image.addEventListener("load", () => updatePhotoCardSize(card), {
       once: true,
     });
-    image.addEventListener("error", () => {
-      card.classList.add("photo-card--unavailable");
-      card.style.gridRowEnd = "span 12";
-    }, { once: true });
+    image.addEventListener(
+      "error",
+      () => {
+        card.classList.add("photo-card--unavailable");
+        card.style.gridRowEnd = "span 12";
+      },
+      { once: true },
+    );
 
     const zoomIcon = document.createElement("span");
     zoomIcon.className = "photo-label";
@@ -396,6 +424,9 @@
     if (event.target === lightbox) closeLightbox();
   });
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && !lightbox.hidden) closeLightbox();
+    if (event.key === "Escape") {
+      if (!letterPopup.hidden) closeLetter();
+      else if (!lightbox.hidden) closeLightbox();
+    }
   });
 })();
